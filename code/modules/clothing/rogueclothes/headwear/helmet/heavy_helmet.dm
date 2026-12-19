@@ -1372,6 +1372,40 @@
 	active_item = FALSE
 	REMOVE_TRAIT(user, TRAIT_BITERHELM, TRAIT_GENERIC)
 
+/obj/item/clothing/head/roguetown/helmet/heavy/graggar/volfplate
+	name = "vicious volf-face bascinet"
+	desc = "<font color='A50021'>Steel that wraps flesh and bones like skin of its own, seeking to taste warm blood upon its teeth. Are you still you once you done such?</font>"
+	adjustable = CAN_CADJUST
+	icon_state = "volfplate_graggar"
+	item_state = "volfplate_graggar"
+	max_integrity = ARMOR_INT_HELMET_ANTAG
+	armor = ARMOR_ASCENDANT
+	peel_threshold = 5
+	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH
+	armor_class = ARMOR_CLASS_MEDIUM
+	
+/obj/item/clothing/head/roguetown/helmet/heavy/graggar/volfplate/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_HORDE, "HELMET", "RENDERED ASUNDER")
+
+/obj/item/clothing/head/roguetown/helmet/heavy/graggar/equipped(mob/living/user, slot)
+	. = ..()
+	if(active_item)
+		return
+	if(slot == SLOT_HEAD)
+		active_item = TRUE
+		ADD_TRAIT(user, TRAIT_BITERHELM, TRAIT_GENERIC)
+
+/obj/item/clothing/head/roguetown/helmet/heavy/graggar/dropped(mob/living/user)
+	..()
+	if(!active_item)
+		return
+	active_item = FALSE
+	REMOVE_TRAIT(user, TRAIT_BITERHELM, TRAIT_GENERIC)
+
+/obj/item/clothing/head/roguetown/helmet/heavy/graggar/volfplate/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/adjustable_clothing, (HEAD|EARS|HAIR), (HIDEEARS|HIDEHAIR), null, 'sound/items/visor.ogg', null, UPD_HEAD)
 
 /obj/item/clothing/head/roguetown/helmet/heavy/zizo
 	name = "avantyne barbute"
