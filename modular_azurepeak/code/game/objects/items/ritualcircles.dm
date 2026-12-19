@@ -1895,13 +1895,15 @@
 		H.dropItemToGround(I, TRUE)
 	H.drop_all_held_items()
 
-	var/helmets = list("VICIOUS HELMET", "VICIOUS SKULLHELM")
+var/helmets = list("VICIOUS HELMET", "VICIOUS ", "VICIOUS VOLFHELM")
 	var/helmet_choice = input(H, "Choose your helmet.", "GRAGGAR'S ARMAMENTS") as anything in helmets
 	switch(helmet_choice)
 		if("VICIOUS HELMET")
 			head = /obj/item/clothing/head/roguetown/helmet/heavy/graggar
-		if("VICIOUS SKULLHELM")
+		if("VICIOUS ")
 			head = /obj/item/clothing/head/roguetown/helmet/heavy/graggar/skull
+		if("VICIOUS VOLFHELM")
+			head = /obj/item/clothing/head/roguetown/helmet/heavy/graggar/volfplate
 
 	var/armors = list("MEDIUM ARMOR", "HEAVY ARMOR")
 	var/armor_choice = input(H, "Choose your armor.", "GRAGGAR'S ARMAMENTS") as anything in armors
